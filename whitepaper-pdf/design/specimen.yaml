@@ -1,0 +1,9 @@
+# Settings for the design system specimen.
+metadata:
+  version_label: Specimen
+  running-title: PCF Paper Design System
+  page-break-before: [type, page, components]
+  factors-section: factor-pages
+  factor-icons:
+    safe-reconciliation: gear
+    operational-evidence: dashboard

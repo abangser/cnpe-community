@@ -1,0 +1,100 @@
+% PCF design tokens: the one place colours, type, and spacing are decided.
+%
+% The page and the figures share one palette. Components (pcf-paper.sty) never use a raw colour,
+% size, or length; they only use the names defined here.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pcf-tokens}[2026/12/17 PCF paper design tokens]
+\RequirePackage{xcolor}
+\RequirePackage{fontspec}
+
+% ---------------------------------------------------------------- palette ---
+\definecolor{pcf-navy}{HTML}{1F3A68}
+\definecolor{pcf-blue}{HTML}{2E5C9E}
+\definecolor{pcf-blue-mid}{HTML}{4A75B1}
+\definecolor{pcf-blue-soft}{HTML}{7A99C7}
+\definecolor{pcf-blue-tint}{HTML}{E8EEF7}
+\definecolor{pcf-gold}{HTML}{B5915A}
+\definecolor{pcf-gold-dark}{HTML}{7A5A2A}
+\definecolor{pcf-gold-tint}{HTML}{FAF5EC}
+\definecolor{pcf-amber}{HTML}{B57E3A}
+\definecolor{pcf-green}{HTML}{5A7A5A}
+\definecolor{pcf-green-dark}{HTML}{3C553C}
+\definecolor{pcf-green-tint}{HTML}{EDF4ED}
+\definecolor{pcf-slate}{HTML}{64748B}
+\definecolor{pcf-slate-dark}{HTML}{334155}
+\definecolor{pcf-slate-tint}{HTML}{ECEFF4}
+\definecolor{pcf-ink}{HTML}{1B2433}
+
+% ------------------------------------------------------------------ roles ---
+% What a colour is FOR. Restyle the paper by changing these lines.
+\colorlet{pcf-text}{pcf-ink}            % body copy
+\colorlet{pcf-heading}{pcf-navy}        % section titles
+\colorlet{pcf-subheading}{pcf-blue}     % subsection titles, rail labels
+\colorlet{pcf-link}{pcf-blue}           % hyperlinks
+\colorlet{pcf-quiet}{pcf-slate}         % captions, footer, metadata
+\colorlet{pcf-line}{pcf-blue-soft}      % hairlines
+\colorlet{pcf-pass}{pcf-green}          % conformance test
+\colorlet{pcf-pass-tint}{pcf-green-tint}
+\colorlet{pcf-pass-dark}{pcf-green-dark}
+\colorlet{pcf-cost}{pcf-amber}          % cost of failing
+\colorlet{pcf-cost-tint}{pcf-gold-tint}
+\colorlet{pcf-cost-dark}{pcf-gold-dark}
+
+% ------------------------------------------------------------------- type ---
+% Body: Source Serif 4. Headings and labels: Clarity City, the typeface of
+% cloudnativeplatforms.com. build.sh passes the font folder in \PCFfontdir; if
+% the fonts are not there, headings fall back to Source Sans 3.
+\providecommand\PCFfontdir{fonts/}
+\setmainfont{SourceSerif4}[
+  Extension = .otf, UprightFont = *-Regular, ItalicFont = *-RegularIt,
+  BoldFont = *-Semibold, BoldItalicFont = *-SemiboldIt,
+  Numbers = {Proportional, OldStyle}]
+\setmonofont{SourceCodePro}[
+  Extension = .otf, UprightFont = *-Regular, ItalicFont = *-RegularIt,
+  BoldFont = *-Semibold, BoldItalicFont = *-SemiboldIt, Scale = 0.9]
+\IfFileExists{\PCFfontdir ClarityCity-600.ttf}{%
+  \setsansfont{ClarityCity}[
+    Path = \PCFfontdir, Extension = .ttf, UprightFont = *-400,
+    ItalicFont = *-400Italic, BoldFont = *-700, BoldItalicFont = *-700Italic]
+  \newfontfamily\PCFsemibold{ClarityCity}[
+    Path = \PCFfontdir, Extension = .ttf, UprightFont = *-600,
+    ItalicFont = *-600Italic]
+}{%
+  \PackageWarning{pcf-tokens}{Clarity City not found, using Source Sans 3}%
+  \setsansfont{SourceSans3}[
+    Extension = .otf, UprightFont = *-Regular, ItalicFont = *-RegularIt,
+    BoldFont = *-Bold, BoldItalicFont = *-BoldIt]
+  \newfontfamily\PCFsemibold{SourceSans3}[
+    Extension = .otf, UprightFont = *-Semibold, ItalicFont = *-SemiboldIt]
+}
+
+% Type scale: \pcftype<role> sets size, leading, and face together.
+\newcommand\pcftypeBody     {\normalfont\fontsize{10.4}{15.4}\selectfont}
+\newcommand\pcftypeLead     {\normalfont\fontsize{12.6}{18.6}\selectfont}
+\newcommand\pcftypeDisplay  {\sffamily\bfseries\fontsize{37}{42}\selectfont}
+\newcommand\pcftypeDeck     {\sffamily\fontsize{14}{21}\selectfont}
+\newcommand\pcftypeSection  {\sffamily\bfseries\fontsize{21}{26}\selectfont}
+\newcommand\pcftypeSubsect  {\PCFsemibold\fontsize{13.6}{18}\selectfont}
+\newcommand\pcftypeMinor    {\PCFsemibold\fontsize{10.4}{15.4}\selectfont}
+\newcommand\pcftypeLabel    {\PCFsemibold\fontsize{9}{12}\selectfont}
+\newcommand\pcftypeCaption  {\normalfont\sffamily\fontsize{9}{13}\selectfont}
+\newcommand\pcftypeMeta     {\normalfont\sffamily\fontsize{7.6}{10}\selectfont}
+
+% ---------------------------------------------------------- page and space ---
+% A4 with a 31 mm rail left of a 132 mm text column. The rail carries labels,
+% principle names, and icons; running text never enters it.
+\newlength\pcfrailw   \setlength\pcfrailw{31mm}
+\newlength\pcfrailgap \setlength\pcfrailgap{5mm}
+\newlength\pcfcolw    \setlength\pcfcolw{132mm}
+\newlength\pcfouter   \setlength\pcfouter{21mm}
+\newlength\pcffullw   \setlength\pcffullw{\dimexpr\pcfrailw+\pcfrailgap+\pcfcolw\relax}
+\newlength\pcfhang    \setlength\pcfhang{\dimexpr\pcfrailw+\pcfrailgap\relax}
+
+% Vertical rhythm in multiples of one 4 pt unit.
+\newlength\pcfunit    \setlength\pcfunit{4pt}
+\newlength\pcfcorner  \setlength\pcfcorner{3pt}   % box corner radius
+\newlength\pcfstroke  \setlength\pcfstroke{0.7pt} % box outline
+\newlength\pcfbadge   \setlength\pcfbadge{7.5mm}  % icon badge
+
+% Figure scale lives in components.lua (FIGURE_SCALE), which measures the files.
+\endinput

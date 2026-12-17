@@ -1,0 +1,18 @@
+# Settings for the Platform Capability Factors paper. The title, subtitle and
+# version come from the front matter of latest/index.md.
+metadata:
+  running-title: Platform Capability Factors
+  contributors: /repo/platforms-capability-factors/latest/contributions.md
+
+  # Sections that start a new page, so each keeps its figure with its text.
+  page-break-before: [capability-factors, conclusion]
+
+  # The "###" headings in this section become factor pages.
+  factors-section: capability-factors
+  # Same glyphs as the five-factor figure.
+  factor-icons:
+    defined-contract: contract
+    declarative-inputs: code
+    encapsulated-dependencies: shield
+    safe-reconciliation: gear
+    operational-evidence: dashboard
