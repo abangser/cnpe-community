@@ -1,23 +1,38 @@
 #!/usr/bin/env bash
-# Export the print figures from figures.drawio, one vector PDF per tab.
+# Export the paper's figures from their one source,
+# platforms-capability-factors/latest/assets/capability-factors-figures.drawio.
 #
-#   whitepaper-pdf/figures/export.sh            # -> whitepaper-pdf/figures/<tab>.pdf
-#   whitepaper-pdf/figures/export.sh ~/slides   # also transparent PNGs, 3x, for slides
+#   whitepaper-pdf/figures/export.sh
 #
-# Run it after editing a figure and commit the PDFs. Each tab is named after the
-# image it replaces in the paper. Needs the draw.io desktop app and Python 3.
+# Run it after editing a figure and commit everything it writes. Each tab named
+# like an image, e.g. "defined-contract", becomes two files with the same drawing:
+#
+#   latest/assets/<tab>.png            website and slides: transparent, 3x
+#   whitepaper-pdf/figures/<tab>.pdf   the paper's PDF: vector
+#
+# Other tabs are drafts and are skipped. To force a PDF, delete it first.
+# exported.sha256 records what was exported, so build.sh can tell when the files
+# no longer match the source. Needs the draw.io desktop app and Python 3.
 set -euo pipefail
 
 figures="$(cd "$(dirname "$0")" && pwd)"
-source="$figures/figures.drawio"
-pngs="${1:-}"
-[ -z "$pngs" ] || mkdir -p "$pngs"
+assets="$(cd "$figures/../../platforms-capability-factors/latest/assets" && pwd)"
+source=capability-factors-figures.drawio
+cd "$assets"
 
 page=0
-grep -o '<diagram[^>]*name="[^"]*"' "$source" | sed 's/.*name="//; s/"$//' | while read -r asset; do
+exported=("$source")
+while read -r tab; do
   page=$((page + 1))
-  python3 "$figures/render.py" "$source" --page "$page" --format pdf --border 0 \
-    --output "$figures/$asset.pdf"
-  [ -z "$pngs" ] || python3 "$figures/render.py" "$source" --page "$page" --format png \
-    --scale 3 --border 0 --output "$pngs/$asset.png"
-done
+  [[ "$tab" =~ ^[a-z0-9-]+$ ]] || continue
+  render() { python3 "$figures/render.py" "$source" --page "$page" --border 0 "$@"; }
+  before="$(cat "$tab.png" 2>/dev/null | shasum)"
+  render --format png --scale 3 --output "$tab.png"
+  # draw.io stamps PDFs with the time, so leave those of unchanged figures alone.
+  if [ ! -f "$figures/$tab.pdf" ] || [ "$(shasum < "$tab.png")" != "$before" ]; then
+    render --format pdf --output "$figures/$tab.pdf"
+  fi
+  exported+=("$tab.png")
+done < <(grep -o '<diagram[^>]*name="[^"]*"' "$source" | sed 's/.*name="//; s/"$//')
+
+shasum -a 256 "${exported[@]}" > "$figures/exported.sha256"

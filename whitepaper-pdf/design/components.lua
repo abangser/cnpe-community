@@ -23,8 +23,8 @@ local stringify = pandoc.utils.stringify
 -- label always prints at 10 pt and a 14 px one at 8.75 pt, and a figure drawn
 -- 598 px wide fills the text column.
 local FIGURE_SCALE = 0.625
--- draw.io writes vector PDFs at 0.72 pt per pixel and the PNGs at 2x.
-local PDF_UNITS, PNG_UNITS = 1 / 0.72, 1 / 2
+-- draw.io writes vector PDFs at 0.72 pt per pixel; the PNGs are exported at 3x.
+local PDF_UNITS, PNG_UNITS = 1 / 0.72, 1 / 3
 local COLUMN_PT, FULL_PT = 374, 476 -- 132 mm and 168 mm, see pcf-tokens.sty
 
 local COST_LEAD = "The cost of failing this factor"

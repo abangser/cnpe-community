@@ -23,6 +23,14 @@ case "$target" in
   *) echo "unknown target: $target" >&2; exit 2 ;;
 esac
 
+# The website's images and the PDF's figures must come from the same export.
+if ! (cd "$repo/platforms-capability-factors/latest/assets" &&
+      shasum -a 256 --check --quiet "$repo/whitepaper-pdf/figures/exported.sha256"); then
+  echo "The figures above do not match their last export." \
+    "Run whitepaper-pdf/figures/export.sh and commit the result." >&2
+  exit 1
+fi
+
 mkdir -p "$repo/whitepaper-pdf/build/icons"
 # SOURCE_DATE_EPOCH keeps the build time out of the converted icons.
 docker run --rm --user "$(id -u):$(id -g)" \

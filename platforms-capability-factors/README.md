@@ -29,12 +29,9 @@ Then copy the PDF into the version folder's `assets/` and point that edition's `
 
 ## Figures
 
-The figures in `latest/assets/` are exported from
-[`latest/assets/capability-factors-figures.drawio`](./latest/assets/capability-factors-figures.drawio), one tab per figure in page order (some figures also have a landscape tab).
-Open it in [diagrams.net](https://app.diagrams.net/) or the draw.io desktop app; the styles are embedded, so no shape library is needed.
-After editing, export the tab as PNG at 2x with a transparent background and replace the matching file in `latest/assets/`.
-The PDF has its own print edition of each figure; make wording changes [there](../whitepaper-pdf/README.md#figures) too.
+The website and the PDF share one source for the figures, [`latest/assets/capability-factors-figures.drawio`](./latest/assets/capability-factors-figures.drawio), with one tab per figure in page order.
+Edit it there, then run `whitepaper-pdf/figures/export.sh` to update both; see [how to change a figure](../whitepaper-pdf/README.md#figures).
+Do not export or replace the images in `latest/assets/` by hand.
 
-A landscape tab is exported under the same name with a `-landscape` suffix.
-The page shows it instead of the portrait figure through a `<picture>` source once the window can display it at about 75% of its size or more, which keeps its labels at 10px or larger; narrower screens get the portrait figure.
-If a landscape tab's size changes, set the `width`/`height` on its `<source>` to half the PNG's pixel size and its `min-width` breakpoint to about (0.75 × width + 63) × 12 / 7 px, the window width at which the page's content column is that wide.
+The PNGs are transparent and large enough for a full-width slide.
+Their text is dark, so use them on a light background.
