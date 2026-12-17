@@ -67,5 +67,6 @@ To keep the figures consistent:
 - Draw the horizontal version 598 px wide, centred on 299, with 18 px padding inside a group and 14 px between boxes.
 - Draw the vertical version 344 px wide, centred on 172, with 14 px padding and 12 px between boxes. That is the text column of a 375 px phone.
 - Boxes in a row have the same size. Icon badges sit flush with the left edge of their box, 14 px above it.
+- In a grid with named rows and columns, keep the row names to the left of the boxes. In the vertical version, turn them to read upwards (`horizontal=0` in the cell's style).
 - Figures must work without colour. Pair green and red with a check or cross badge, and keep lines that carry meaning at `#4A75B1` or darker.
 - Put arrow labels beside the line and set `labelBackgroundColor=none`, so they stay clean on a coloured slide.
