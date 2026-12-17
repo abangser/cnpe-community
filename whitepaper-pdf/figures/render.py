@@ -3,7 +3,7 @@
 
 `export.sh` runs this for every figure. To look at a single one:
 
-    python3 render.py figures.drawio --page 4 --border 0 --output flow.png
+    python3 render.py figures.drawio --page 7 --border 0 --output flow.png
 
 PNGs and PDFs have a transparent background and the same margin on all four sides.
 `--border` is that margin in diagram pixels; 0 crops to the artwork. `--scale`

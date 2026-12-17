@@ -37,23 +37,35 @@ whitepaper-pdf/build.sh specimen   # the design system, in whitepaper-pdf/build/
 | `design/template.latex`, `design/pipeline.yaml` | Pandoc wiring |
 | `design/specimen.md` | The design system, documented in its own components |
 | `figures/export.sh` | Exports the figures for the website and the PDF |
-| `figures/*.pdf` | Vector exports of the figures |
+| `figures/check-wording.py` | Stops the export if the two versions of a figure say different things |
+| `figures/*.pdf` | Vector exports of the horizontal figures |
 
 This folder sits outside `platforms-capability-factors/` because Hugo publishes everything in there.
 
 ## Figures
 
-The website and the PDF share one source, [`capability-factors-figures.drawio`](../platforms-capability-factors/latest/assets/capability-factors-figures.drawio). To change a figure:
+The website and the PDF share one source, [`capability-factors-figures.drawio`](../platforms-capability-factors/latest/assets/capability-factors-figures.drawio). Every figure has two tabs, named like the files they become:
 
-1. Edit its tab in the draw.io desktop app or [diagrams.net](https://app.diagrams.net/). The styles are embedded, so no shape library is needed.
+| Tab and file name | Used for |
+| --- | --- |
+| `FigureNN-horizontal-<name>` | Wide screens, slides, and the PDF |
+| `FigureNN-vertical-<name>` | Phones: the page shows it on screens up to 575 px wide |
+
+`NN` is the figure's place in the paper with two digits, so the files sort in page order. To change a figure:
+
+1. Edit both of its tabs in the draw.io desktop app or [diagrams.net](https://app.diagrams.net/). The styles are embedded, so no shape library is needed.
 2. Run `whitepaper-pdf/figures/export.sh`. It needs the [draw.io desktop app](https://www.drawio.com/) and Python 3.
-3. Commit everything it changed: the website's PNG, the PDF's vector version, and `exported.sha256`.
+3. Commit everything it changed: the website's PNGs, the PDF's vector version, and `exported.sha256`.
 
-The build stops if the source or a PNG was changed without step 2, so the website and the PDF cannot drift apart.
+The export stops if the two tabs do not have the same wording (line breaks may differ). The build stops if the source or a PNG was changed without step 2. So the website and the PDF cannot drift apart.
 
-A tab named like an image (`defined-contract`) is exported; any other tab is a draft and is skipped. To keep the figures consistent:
+A tab with any other name is a draft and is skipped. To add or reorder figures, rename the tabs, export, update the `<picture>` blocks in `index.md`, and delete the files with the old names.
 
-- Draw them 598 px wide, with 16 px titles and 14 px detail. The website shows them at that size, and in the PDF they fill the text column (10 pt and 8.75 pt).
-- They share one grid: centred on 299, 18 px padding inside a group, 14 px between boxes, and boxes in a row the same size. Icon badges sit flush with the left edge of their box, 14 px above it.
+To keep the figures consistent:
+
+- Use 16 px titles and 14 px detail. The website shows both versions at that size, and in the PDF the horizontal one fills the text column (10 pt and 8.75 pt).
+- Draw the horizontal version 598 px wide, centred on 299, with 18 px padding inside a group and 14 px between boxes.
+- Draw the vertical version 344 px wide, centred on 172, with 14 px padding and 12 px between boxes. That is the text column of a 375 px phone.
+- Boxes in a row have the same size. Icon badges sit flush with the left edge of their box, 14 px above it.
 - Figures must work without colour. Pair green and red with a check or cross badge, and keep lines that carry meaning at `#4A75B1` or darker.
 - Put arrow labels beside the line and set `labelBackgroundColor=none`, so they stay clean on a coloured slide.

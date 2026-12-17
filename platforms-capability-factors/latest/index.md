@@ -52,7 +52,10 @@ A scaled centralized platform model often results in:
 - slow response to changing compliance expectations, security requirements, and user requests
 
 <figure align="center">
-<img src="assets/centralized-platform-costs.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure01-vertical-centralized-platform-costs.png" width="344" />
+<img src="assets/Figure01-horizontal-centralized-platform-costs.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>When integration is hard, specialists stop contributing and the platform loses the contribution, leaving the organization to pay for fragmentation, inconsistent experience, duplicated effort, and multiplied operational load.</em></figcaption>
 </figure>
@@ -100,7 +103,10 @@ A platform designed to avoid the centralized bottleneck can use ideas from both 
 A **platform marketplace model** offers a centralized platform where teams with subject matter expertise can contribute and operate capabilities, and where teams that need to leverage capabilities can discover and use them in a self-service manner.
 
 <figure align="center">
-<img src="assets/marketplace-model-composition.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure02-vertical-marketplace-model-composition.png" width="344" />
+<img src="assets/Figure02-horizontal-marketplace-model-composition.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>The platform marketplace model combines the consistency of plugin systems with the independence of microservices architectures: experts contribute and operate capabilities, consumers self-serve.</em></figcaption>
 </figure>
@@ -132,14 +138,20 @@ Three main roles emerge in a healthy platform marketplace that map onto the "[ca
 - **Platform operators** own and run the core platform infrastructure through which capabilities are discovered, composed, and governed, and they build a contribution framework that enforces guardrails and makes the conformant path the easy path.
 
 <figure align="center">
-<img src="assets/marketplace-roles-and-exchanges.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure03-vertical-marketplace-roles-and-exchanges.png" width="344" />
+<img src="assets/Figure03-horizontal-marketplace-roles-and-exchanges.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>Capability producers and capability consumers exchange managed outcomes on request; platform operators govern the exchange through the participation contract and offer a self-service catalog.</em></figcaption>
 </figure>
 <br/>
 
 <figure align="center">
-<img src="assets/capability-marketplace-flow.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure04-vertical-capability-marketplace-flow.png" width="344" />
+<img src="assets/Figure04-horizontal-capability-marketplace-flow.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>Capability producers create and manage capability definitions through a producer API; capability consumers discover and use instances of those capabilities through a consumer API.</em></figcaption>
 </figure>
@@ -225,7 +237,10 @@ A contract of platform promises alone guarantees more to capability consumers th
 The capability needs a governed, discoverable, composable platform to host it, while the platform needs capabilities that it can offer without taking on an unsustainable operational load.
 
 <figure align="center">
-<img src="assets/participation-contract.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure05-vertical-participation-contract.png" width="344" />
+<img src="assets/Figure05-horizontal-participation-contract.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>Capability principles and platform principles meet at the participation contract: the capability adheres to it, and the platform commits to support it.</em></figcaption>
 </figure>
@@ -250,7 +265,10 @@ If nothing goes wrong when the property is missing, it's not a factor.
 Simply adhering to all factors does not automatically result in a useful capability, but it allows the producer to iterate on that capability until it becomes useful.
 
 <figure align="center">
-<img src="assets/capability-factors-overview.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure06-vertical-capability-factors-overview.png" width="344" />
+<img src="assets/Figure06-horizontal-capability-factors-overview.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>The five capability factors.
 Operational Evidence is what makes the other four verifiable.</em></figcaption>
@@ -276,7 +294,10 @@ Note that access to capabilities is not the same as access to the resulting serv
 When a capability provides a running service that has its own interaction modes, e.g. a database with a connection string, consumers will use the service directly and only manage configuration of the service request through the platform.
 
 <figure align="center">
-<img src="assets/defined-contract.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure07-vertical-defined-contract.png" width="344" />
+<img src="assets/Figure07-horizontal-defined-contract.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>Whichever interface a producer or consumer chooses, all of them route through one versioned API that provisions, configures, updates, and observes the capability, consistently in every environment.</em></figcaption>
 </figure>
@@ -307,7 +328,10 @@ This unlocks the platform to manage ongoing reconciliation: the capability can k
 This matters most for long-lived capabilities and for capabilities that others depend on.
 
 <figure align="center">
-<img src="assets/declarative-vs-imperative.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure08-vertical-declarative-vs-imperative.png" width="344" />
+<img src="assets/Figure08-horizontal-declarative-vs-imperative.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>Declarative: the consumer declares desired state and the capability owns provisioning, ordering, and recovery.
 Imperative: the consumer must know and run the steps themselves.</em></figcaption>
@@ -347,7 +371,10 @@ In addition, by encapsulating these dependencies, a capability can ship sensible
 Finally, the outputs provided to the consumers are part of capability design and may include details about dependencies or not, as appropriate for the capability's usage.
 
 <figure align="center">
-<img src="assets/encapsulated-dependencies.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure09-vertical-encapsulated-dependencies.png" width="344" />
+<img src="assets/Figure09-horizontal-encapsulated-dependencies.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>A prerequisite is provided by the consumer, who holds its lifecycle.
 A dependency is created by the capability, which holds its lifecycle.</em></figcaption>
@@ -388,7 +415,10 @@ Producers need to roll out security fixes, updates, and rollbacks without turnin
 Safe change across the installed base depends on the capability being able to apply the intended configuration consistently across many instances rather than needing to coordinate changes to one instance at a time.
 
 <figure align="center">
-<img src="assets/safe-reconciliation-matrix.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure10-vertical-safe-reconciliation-matrix.png" width="344" />
+<img src="assets/Figure10-horizontal-safe-reconciliation-matrix.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>A declarative request that also reconciles safely passes both factors.
 Imperative requests, or declarative requests that duplicate resources on reapply, fail Declarative Inputs and/or Safe Reconciliation.</em></figcaption>
@@ -431,7 +461,10 @@ In addition, capability producers may be asked to expose details to support addi
 Each of these actors must be able to answer their own questions without privileged internal access and without the producer stepping in to help.
 
 <figure align="center">
-<img src="assets/operational-evidence-stakeholders.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure11-vertical-operational-evidence-stakeholders.png" width="344" />
+<img src="assets/Figure11-horizontal-operational-evidence-stakeholders.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>Consumers, producers, platform ops and leadership, finance, and security and compliance all draw on the same authoritative operational evidence to answer their own questions.</em></figcaption>
 </figure>
@@ -473,7 +506,10 @@ Platform operators gain a marketplace with a self-sustaining catalog they can go
 The result is a platform that can continue to grow in capability, organizational reach, and operational maturity by distributing expertise across the organization rather than centralizing responsibility within a single team.
 
 <figure align="center">
-<img src="assets/capability-factors-outcomes.png" width=600px />
+<picture>
+<source media="(max-width: 575px)" srcset="assets/Figure12-vertical-capability-factors-outcomes.png" width="344" />
+<img src="assets/Figure12-horizontal-capability-factors-outcomes.png" width=600px />
+</picture>
 <br/>
 <figcaption align="center" style="margin-top: 12px"><em>The five capability factors prove the three capability principles, which enable the six platform principles, which deliver an ecosystem that can adapt quickly, build confidently, and operate sustainably.</em></figcaption>
 </figure>

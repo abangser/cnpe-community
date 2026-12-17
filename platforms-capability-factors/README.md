@@ -29,9 +29,10 @@ Then copy the PDF into the version folder's `assets/` and point that edition's `
 
 ## Figures
 
-The website and the PDF share one source for the figures, [`latest/assets/capability-factors-figures.drawio`](./latest/assets/capability-factors-figures.drawio), with one tab per figure in page order.
-Edit it there, then run `whitepaper-pdf/figures/export.sh` to update both; see [how to change a figure](../whitepaper-pdf/README.md#figures).
+The website and the PDF share one source for the figures, [`latest/assets/capability-factors-figures.drawio`](./latest/assets/capability-factors-figures.drawio), with two tabs per figure in page order.
+`FigureNN-horizontal-…` is for wide screens, slides, and the PDF; `FigureNN-vertical-…` has the same content laid out for phones.
+Edit both there, then run `whitepaper-pdf/figures/export.sh` to update the website and the PDF; see [how to change a figure](../whitepaper-pdf/README.md#figures).
 Do not export or replace the images in `latest/assets/` by hand.
 
-The PNGs are transparent and large enough for a full-width slide.
+The PNGs are transparent, and the horizontal ones are large enough for a full-width slide.
 Their text is dark, so use them on a light background.

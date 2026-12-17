@@ -143,7 +143,7 @@ Artwork wider than the column spans the rail as well.
 Let a chain of up to three steps run across; stack only when the shape is the point, as in a funnel.
 
 <figure align="center">
-<img src="assets/capability-factors-overview.png" width=550px />
+<img src="assets/Figure06-horizontal-capability-factors-overview.png" width=600px />
 <br/>
 <figcaption align="center"><em>The five capability factors.
 Operational Evidence is what makes the other four verifiable.</em></figcaption>
