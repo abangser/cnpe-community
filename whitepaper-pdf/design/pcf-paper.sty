@@ -1,0 +1,224 @@
+% PCF paper components. Everything visible on a page is one of the commands or
+% environments below, built only from the tokens in pcf-tokens.sty.
+% components.lua maps the paper's markdown onto them.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pcf-paper}[2026/12/17 PCF paper components]
+\RequirePackage{pcf-tokens}
+\RequirePackage{geometry}
+\RequirePackage{graphicx}
+\RequirePackage{microtype}
+\RequirePackage{etoolbox}
+\RequirePackage{enumitem}
+\RequirePackage{multicol}
+\RequirePackage{needspace}
+\RequirePackage{tikz}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{scrlayer-scrpage}
+\usetikzlibrary{calc, backgrounds}
+
+\newcommand\PCFicondir{icons/}
+\newcommand\PCFversion{}
+\newcommand\PCFrunning{}
+% Leave the build time and random file id (32 + 64 + 512) out of the PDF, so the
+% same input always gives the same file.
+\pdfvariable suppressoptionalinfo 608\relax
+
+% ------------------------------------------------------------------- page ---
+\geometry{a4paper, textwidth=\pcfcolw, left=\dimexpr\pcfouter+\pcfhang\relax,
+  top=24mm, bottom=30mm, headheight=14pt, headsep=8mm, footskip=12mm}
+\AtBeginDocument{\pcftypeBody\color{pcf-text}}
+\setlength\parindent{0pt}
+\setlength\parskip{2.1\pcfunit plus 1pt minus .5pt}
+\raggedbottom\frenchspacing
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\brokenpenalty=10000 \finalhyphendemerits=100000000
+\hyphenpenalty=150 \tolerance=1200 \emergencystretch=1.2em
+
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\pcftypeMeta\color{pcf-quiet}}
+\setkomafont{pagenumber}{\normalfont\pcftypeLabel\color{pcf-subheading}}
+\KOMAoptions{footwidth=\pcffullw:-\pcfhang}
+\ifoot*{\makebox[\pcfhang][l]{\pagemark}\PCFrunning
+  \hspace{1em}{\color{pcf-line}\rule[-1pt]{.5pt}{8pt}}\hspace{1em}\leftmark}
+\pagestyle{scrheadings}
+
+% ------------------------------------------------------------------- rail ---
+% \pcfrail{...}: hang content in the rail, level with the next line of text.
+\newsavebox\pcfrailbox
+\newcommand\pcfrail[1]{\leavevmode
+  \sbox\pcfrailbox{\parbox[t]{\pcfrailw}{\raggedright\hyphenpenalty=10000 \leavevmode #1}}% \leavevmode: colour must not move the baseline
+  \ht\pcfrailbox=0pt \dp\pcfrailbox=0pt
+  \llap{\usebox\pcfrailbox\hspace{\pcfrailgap}}\ignorespaces}
+\newcommand\pcfraillabel[2][pcf-subheading]{\pcftypeLabel\color{#1}#2}
+
+% ------------------------------------------------------------------ icons ---
+% \pcficon[size]{name}: a badge from this repo's icon set (icons/*.svg).
+\newcommand\pcficon[2][\pcfbadge]{\includegraphics[width=#1]{\PCFicondir #2.pdf}}
+
+% --------------------------------------------------------------- headings ---
+\setcounter{secnumdepth}{-1}
+\RedeclareSectionCommand[beforeskip=11\pcfunit plus 2\pcfunit, afterskip=3\pcfunit,
+  runin=false, afterindent=false]{section}
+\RedeclareSectionCommand[beforeskip=7\pcfunit plus 2\pcfunit, afterskip=1.5\pcfunit,
+  runin=false, afterindent=false]{subsection}
+\RedeclareSectionCommand[beforeskip=6\pcfunit plus \pcfunit, afterskip=\pcfunit,
+  runin=false, afterindent=false]{subsubsection}
+\setkomafont{section}{\normalfont\pcftypeSection\color{pcf-heading}}
+\setkomafont{subsection}{\normalfont\pcftypeSubsect\color{pcf-subheading}}
+\setkomafont{subsubsection}{\normalfont\pcftypeMinor\color{pcf-heading}}
+% A section title hangs from the rail edge under a short bar, so a new section
+% is visible when flicking through pages.
+\renewcommand\sectionlinesformat[4]{%
+  \ifstrequal{#1}{section}{%
+    \hspace*{-\pcfhang}\parbox{\pcffullw}{\raggedright
+      {\color{pcf-subheading}\rule{\pcfrailw}{2.4pt}}\\[1.6\pcfunit]#4}}%
+  {\@hangfrom{\hskip #2#3}{#4}}}
+\renewcommand\sectionmark[1]{\markboth{#1}{#1}}
+
+% A section needs room for its title and a few lines, or it moves on.
+\let\pcf@section\section
+\renewcommand\section{\par\Needspace{9\baselineskip}\pcf@section}
+
+% --------------------------------------------------------------- contents ---
+\setcounter{tocdepth}{2}
+\newcommand\pcftocpage[1]{\pcftypeLabel\color{pcf-subheading}#1}
+\DeclareTOCStyleEntry[level=1, indent=0pt, numwidth=0pt, beforeskip=1.9\pcfunit,
+  entryformat={\normalfont\pcftypeMinor\color{pcf-heading}},
+  pagenumberformat=\pcftocpage, linefill=\hfill]{tocline}{section}
+\DeclareTOCStyleEntry[level=2, indent=0pt, numwidth=0pt, beforeskip=0pt,
+  entryformat={\normalfont\sffamily\fontsize{9.2}{15}\selectfont\color{pcf-quiet}},
+  pagenumberformat=\pcftocpage, linefill=\hfill]{tocline}{subsection}
+\newcommand\pcfcontents{%
+  \par\vspace{11\pcfunit}%
+  \hspace*{-\pcfhang}\parbox{\pcffullw}{\color{pcf-subheading}\rule{\pcfrailw}{2.4pt}}%
+  \par\vspace{.5\pcfunit}%
+  \pcfrail{\pcftypeSubsect\color{pcf-heading}Contents}%
+  \begin{minipage}[t]{\linewidth}\setlength\parskip{0pt}%
+    \vspace*{-1.4\pcfunit}\@starttoc{toc}\end{minipage}\par}
+
+% ------------------------------------------------------------------ lists ---
+\newcommand\pcfbullet{\raisebox{.28ex}{\textcolor{pcf-subheading}{\rule{3.2pt}{3.2pt}}}}
+\setlist{topsep=\pcfunit, itemsep=.9\pcfunit, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{label=\pcfbullet, leftmargin=1.35em, labelsep=.75em}
+\setlist[enumerate]{label={\pcftypeLabel\color{pcf-subheading}\arabic*}, leftmargin=1.35em,
+  labelsep=.6em}
+
+% \pcfindexrow{n}{name}{text}: one row of the factor index.
+\newcommand\pcfindexrow[3]{\par\addvspace{1.5\pcfunit}%
+  \pcfrail{\hfill\begin{tikzpicture}[baseline=(n.base)]
+    \node[fill=pcf-blue, text=white, rounded corners=\pcfcorner, minimum size=6.4mm,
+      inner sep=0pt] (n) {\pcftypeLabel #1};\end{tikzpicture}}%
+  {\pcftypeMinor\color{pcf-heading}#2}\\#3\par}
+
+% ------------------------------------------------------------- principles ---
+% \pcfprinciple{name}: name in the rail, definition in the text column.
+\newcommand\pcfprinciple[1]{\par\Needspace{4\baselineskip}\addvspace{.5\pcfunit}%
+  \hspace*{-\pcfhang}{\color{pcf-line!55}\rule[2.2\pcfunit]{\pcffullw}{.4pt}}\par
+  \nobreak\vspace{-3.2\pcfunit}\pcfrail{\pcfraillabel{#1}}}
+
+% --------------------------------------------------------- factor opener ----
+% \pcffactor{n}{total}{icon}{name}{tagline}
+\newcommand\pcffactor[5]{\vspace*{\dimexpr-\topskip-\parskip-\baselineskip\relax}%
+  \hspace*{-\pcfhang}%
+  \begin{tikzpicture}[baseline=(current bounding box.north)]
+    \node[inner sep=0pt, anchor=north west, text width=\pcfcolw-12mm, align=flush left] (t)
+      at (\pcfhang, -7mm) {%
+        {\pcftypeLabel\color{pcf-quiet}Factor #1 of #2\par}\vspace{1.4\pcfunit}%
+        {\pcftypeSection\fontsize{23}{28}\selectfont\color{pcf-heading}#4\par}%
+        \vspace{1.6\pcfunit}%
+        {\pcftypeLead\itshape\color{pcf-slate-dark}#5\par}};
+    \coordinate (b) at ($(t.south)+(0,-7mm)$);
+    \begin{scope}[on background layer]
+      \clip[rounded corners=\pcfcorner] (0,0) rectangle (\pcffullw,0 |- b);
+      \fill[pcf-blue-tint] (0,0) rectangle (\pcffullw,0 |- b);
+      \fill[pcf-blue] (0,0) rectangle (\pcfrailw,0 |- b);
+    \end{scope}
+    \node[inner sep=0pt] at ($(0,0)!.5!(\pcfrailw,0 |- b)$) {\pcficon[18mm]{#3}};
+    \foreach \i in {1,...,#2} {%
+      \path[fill={\ifnum\i=#1 pcf-blue\else pcf-blue-soft!45\fi}, rounded corners=.8pt]
+        ($(\pcffullw-6mm,-7mm)+({(\i-#2)*4.6mm-3.4mm},0)$) rectangle +(3.4mm,-1.5mm);}
+  \end{tikzpicture}\par\vspace{4\pcfunit}}
+
+% --------------------------------------------------------------- callouts ---
+% A panel spans rail and column: the icon sits in the rail, title and text stay
+% aligned with the body copy around it.
+\newtcolorbox{pcfpanel}[3]{enhanced, parbox=false, frame hidden, boxrule=0pt, colback=#1, coltext=pcf-text,
+  before skip=4\pcfunit, after skip=4\pcfunit,
+  width=\pcffullw, enlarge left by=-\pcfhang,
+  left=\pcfhang, right=5mm, top=3.6mm, bottom=3.8mm, boxsep=0pt,
+  arc=\pcfcorner, outer arc=\pcfcorner, borderline west={2.4pt}{0pt}{#2},
+  before upper={\setlength\parskip{1.8\pcfunit}},
+  overlay={\node[anchor=north east, inner sep=0pt] at
+    ([xshift=\pcfrailw, yshift=-3.5mm]frame.north west) {\pcficon[6mm]{#3}};}}
+\newcommand\pcfpaneltitle[2]{{\pcftypeMinor\color{#1}#2\par}\nobreak\vspace{-1.1\pcfunit}}
+\newenvironment{pcfnote}[1]
+  {\pcfpanel{pcf-blue-tint}{pcf-blue}{info}\pcfpaneltitle{pcf-subheading}{#1}}{\endpcfpanel}
+\newenvironment{pcfconformance}[1]
+  {\pcfpanel{pcf-pass-tint}{pcf-pass}{success}\pcfpaneltitle{pcf-pass-dark}{#1}}{\endpcfpanel}
+\newenvironment{pcfcost}
+  {\pcfpanel{pcf-cost-tint}{pcf-cost}{warning}}{\endpcfpanel}
+\newcommand\pcfcostlead[1]{{\pcftypeMinor\color{pcf-cost-dark}#1}}
+
+% \begin{pcfstatement}: a definition the reader should remember.
+\newenvironment{pcfstatement}{\par\addvspace{4\pcfunit}%
+  \begin{tcolorbox}[enhanced, parbox=false, frame hidden, boxrule=0pt, colback=white,
+    boxsep=0pt, left=5mm, right=0pt, top=1mm, bottom=1mm,
+    borderline west={2.4pt}{0pt}{pcf-gold}]\pcftypeLead\color{pcf-heading}}
+  {\end{tcolorbox}\par\addvspace{3\pcfunit}}
+
+% ---------------------------------------------------------------- figures ---
+% \pcfbarrier: place pending figures before going on (no placeins in the image).
+\newcommand\pcfbarrier{\par\ifx\@deferlist\@empty\else\newpage\fi}
+\setlength\@fptop{0pt} % figure-only pages start at the top
+% Figures float, so text closes up around them.
+\renewcommand\topfraction{.92}\renewcommand\bottomfraction{.82}
+\renewcommand\textfraction{.06}\renewcommand\floatpagefraction{.78}
+\setcounter{topnumber}{2}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{3}
+\setlength\intextsep{4\pcfunit plus 2\pcfunit}
+\setlength\textfloatsep{6\pcfunit plus 2\pcfunit}
+\setlength\floatsep{7\pcfunit plus 2\pcfunit}
+% \pcffigure{width}{file}{alt}{caption}: artwork in the text column, caption
+% underneath. Artwork wider than the column is centred across rail and column.
+\newcommand\pcffigure[4]{\begin{figure}[!htbp]\parskip=0pt
+  \ifdim#1>\textwidth
+    \hspace*{-\pcfhang}\makebox[\pcffullw]{\includegraphics[width=#1, alt={#3}]{#2}}%
+  \else
+    \includegraphics[width=#1, alt={#3}]{#2}%
+  \fi
+  \par\nobreak\vspace{2.5\pcfunit}\refstepcounter{figure}%
+  {\raggedright\pcftypeCaption\color{pcf-slate-dark}%
+   {\PCFsemibold\color{pcf-subheading}Figure~\thefigure.}\enspace#4\par}\end{figure}}
+
+% ----------------------------------------------------------- contributors ---
+\newenvironment{pcfnames}{\begin{multicols}{3}\raggedright\sffamily
+  \fontsize{9}{15}\selectfont\color{pcf-slate-dark}\parskip=0pt}{\end{multicols}}
+
+% ------------------------------------------------------------------ cover ---
+% Capability tiles standing on one thin platform layer: the paper's model
+% drawn with the same badges the figures use.
+\newcommand\pcftile[4][]{\node[inner sep=0pt, anchor=south west, #1] at
+  ({(#2)*23.3333mm+1.4mm}, {26mm+(#3)*23.3333mm+1.4mm}) {#4};}
+\newcommand\pcfblank[3]{\path[fill=#3, rounded corners=3.4mm]
+  ({(#1)*23.3333mm+2.3mm}, {26mm+(#2)*23.3333mm+2.3mm}) rectangle +(18.73mm,18.73mm);}
+\newcommand\pcfcover[3]{% title, subtitle, logo
+  \begin{titlepage}\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture, overlay, shift={(current page.south west)}]
+    \path[fill=pcf-navy] (0,0) rectangle (210mm,26mm);
+    \node[anchor=west, inner sep=0pt, text=white] at (21mm,13mm)
+      {\pcftypeLabel\fontsize{11}{14}\selectfont\PCFversion};
+    \foreach \x/\y/\c in {0/0/pcf-blue-tint, 1/0/pcf-blue-soft, 2/0/pcf-blue-tint,
+      3/1/pcf-blue-tint, 4/0/pcf-blue-soft, 4/1/pcf-blue-mid, 5/1/pcf-blue-tint,
+      5/2/pcf-blue-soft, 6/0/pcf-blue-mid, 6/2/pcf-blue-tint, 7/1/pcf-blue-soft,
+      7/3/pcf-blue-tint, 8/0/pcf-blue-tint, 8/2/pcf-blue-mid, 8/4/pcf-blue-soft}
+      {\pcfblank{\x}{\y}{\c}}
+    \foreach \x/\y/\i in {3/0/contract, 5/0/cog, 6/1/shield, 7/0/code, 7/2/gear,
+      8/1/team-producer, 8/3/dashboard}
+      {\pcftile{\x}{\y}{\pcficon[20.4mm]{\i}}}
+    \node[anchor=north west, inner sep=0pt] at (21mm,275mm)
+      {\includegraphics[height=15mm]{#3}};
+    \node[anchor=north west, inner sep=0pt, text width=168mm, align=flush left] at (21mm,240mm)
+      {\parbox{132mm}{\raggedright\hyphenpenalty=10000 \pcftypeDisplay\color{pcf-heading}#1}\par
+       \vspace{4.5\pcfunit}%
+       \parbox{122mm}{\raggedright\hyphenpenalty=10000 \pcftypeDeck\color{pcf-slate-dark}#2}};
+  \end{tikzpicture}\null\end{titlepage}}
+\endinput

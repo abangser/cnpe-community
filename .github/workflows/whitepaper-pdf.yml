@@ -1,0 +1,95 @@
+name: Whitepaper PDF
+
+# Rebuilds the Platform Capability Factors PDF when its text, version, figures
+# or design change. See whitepaper-pdf/README.md.
+#
+#   pull request: the PDF is attached to the run, to review before merging
+#   main:         the PDF is also committed, where the website links to it
+
+on:
+  pull_request:
+    paths:
+      - platforms-capability-factors/latest/**
+      - whitepaper-pdf/**
+      - website/static/fonts/**
+      - website/assets/icons/logo.svg
+      - .github/workflows/whitepaper-pdf.yml
+  push:
+    branches:
+      - main
+    paths:
+      - platforms-capability-factors/latest/**
+      - whitepaper-pdf/**
+      - website/static/fonts/**
+      - website/assets/icons/logo.svg
+      - .github/workflows/whitepaper-pdf.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+env:
+  PAPER: platforms-capability-factors/latest
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the PDF
+        run: whitepaper-pdf/build.sh
+
+      - name: Attach the PDF
+        id: attach
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.PAPER }}/assets/platform-capability-factors.pdf
+          archive: false
+          if-no-files-found: error
+
+      - name: Link the PDF in the summary
+        env:
+          PDF_URL: ${{ steps.attach.outputs.artifact-url }}
+        run: |
+          version="$(sed -n '/^version_label: */{s///; s/ *(latest) *$//; p;}' "$PAPER/index.md")"
+          echo "[Platform Capability Factors, $version (PDF)]($PDF_URL)" >> "$GITHUB_STEP_SUMMARY"
+
+  commit:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Get the PDF
+        uses: actions/download-artifact@v8
+        with:
+          name: platform-capability-factors.pdf
+          path: ${{ env.PAPER }}/assets
+
+      # Pushes made with the workflow's own token do not start another run.
+      - name: Commit the PDF if it changed
+        run: |
+          git add "$PAPER/assets/platform-capability-factors.pdf"
+          if git diff --cached --quiet; then
+            echo "The PDF is already up to date."
+            exit 0
+          fi
+          version="$(sed -n '/^version_label: */{s///; s/ *(latest) *$//; p;}' "$PAPER/index.md")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --signoff -m "docs: rebuild the Platform Capability Factors PDF for $version"
+          git pull --rebase
+          git push

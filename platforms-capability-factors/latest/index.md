@@ -1,12 +1,15 @@
 ---
 title: "CNCF Platform Capability Factors"
 subtitle: "An approach to grow internal platforms beyond bottlenecks into thriving marketplaces"
+pdf: https://github.com/Cloud-Native-Platform-Engineering/cnpe-community/raw/main/platforms-capability-factors/latest/assets/platform-capability-factors.pdf
 version_info: https://github.com/Cloud-Native-Platform-Engineering/cnpe-community/tree/main/platforms-capability-factors/README.md
 description: "Platforms provide the tools organizations need to deliver under increased speed and safety expectations, but scaling a single centralized platform group often trades short-term relief for long-term limitations. This paper proposes a platform marketplace model where domain experts contribute and operate capabilities independently while a thin platform layer keeps them discoverable, composable, and governable, and introduces five testable capability factors that determine whether a capability can participate in that marketplace safely at scale."
 type: whitepapers
 url: whitepapers/platform-capability-factors
 # Weight controls ordering in the Resources sidebar nav.
 weight: 30
+# Version label override, shown in every language and on the PDF cover.
+version_label: v1.0.0 release candidate
 ---
 
 ## Abstract

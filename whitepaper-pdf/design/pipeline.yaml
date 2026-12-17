@@ -1,0 +1,19 @@
+# Pandoc defaults shared by every document. Paths are inside the build container,
+# where the repository is /repo, see ../build.sh. Per-document settings live in
+# ../paper.yaml and specimen.yaml.
+from: /repo/whitepaper-pdf/design/reader.lua
+to: latex
+standalone: true
+template: /repo/whitepaper-pdf/design/template.latex
+filters:
+  - /repo/whitepaper-pdf/design/components.lua
+pdf-engine: lualatex
+
+metadata:
+  publisher: Cloud Native Platform Engineering Community
+  figures-dir: /repo/whitepaper-pdf/figures
+
+variables:
+  fontdir: /repo/website/static/fonts
+  icondir: /repo/whitepaper-pdf/build/icons
+  logo: /repo/whitepaper-pdf/build/logo.pdf

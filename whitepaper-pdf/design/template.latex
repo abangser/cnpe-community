@@ -1,0 +1,24 @@
+% Pandoc template for PCF papers. Layout lives in pcf-paper.sty; this file only
+% wires metadata and pandoc's own requirements to it.
+\documentclass[a4paper,fontsize=10.4pt,parskip=false]{scrartcl}
+\newcommand\PCFfontdir{$fontdir$/}
+\usepackage{pcf-paper}
+\renewcommand\PCFicondir{$icondir$/}
+\renewcommand\PCFversion{$version$}
+\renewcommand\PCFrunning{$if(running-title)$$running-title$$else$$title$$endif$}
+\usepackage{booktabs,longtable,array,calc}
+$if(highlighting-macros)$
+$highlighting-macros$
+$endif$
+\providecommand\tightlist{}
+\providecommand\pandocbounded[1]{#1}
+\usepackage{bookmark}
+\hypersetup{colorlinks, allcolors=pcf-link, bookmarksopen, pdfdisplaydoctitle,
+  pdflang={$if(lang)$$lang$$else$en-US$endif$}, pdftitle={$title-meta$},
+  pdfauthor={$publisher$}, pdfsubject={$subtitle$}, pdfkeywords={$version$}}
+\begin{document}
+$if(logo)$
+\pcfcover{$title$}{$subtitle$}{$logo$}
+$endif$
+$body$
+\end{document}
